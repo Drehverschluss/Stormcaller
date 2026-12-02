@@ -1,9 +1,15 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
+
+// MultiLoader layout (jaredlll08/MultiLoader-Template, branch 1.21.1). The fabric module follows later.
+rootProject.name = 'Stormcaller'
+include('common')
+include('neoforge')

@@ -1,0 +1,52 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    // common compiles against vanilla Minecraft (NeoForm) only: no NeoForge classes here.
+    neoFormVersion = neo_form_version
+    // Access transformer for what common needs (also applied in the loader modules)
+    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+    parchment {
+        minecraftVersion = parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+    }
+}
+
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    // NeoForge and Fabric both bundle MixinExtras, so it is safe to use it in common
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.3.5'
+    annotationProcessor 'io.github.llamalad7:mixinextras-common:0.3.5'
+
+    // RPG Series, NeoForge jars (Mojang names, same API as the Fabric jars), compile-only, never shipped
+    compileOnly("maven.modrinth:spell-engine:${spell_engine_version}") { transitive = false }
+    compileOnly("maven.modrinth:spell-power:${spell_power_version}") { transitive = false }
+    compileOnly("maven.modrinth:wizards:${wizards_version}") { transitive = false }
+    compileOnly("maven.modrinth:armor-model-api:${armor_model_api_version}") { transitive = false }
+    // tiny_config (ConfigManager for the JSON configs), shipped jar-in-jar by Spell Engine and Spell Power
+    compileOnly("maven.modrinth:tiny-config:${tiny_config_version}") { transitive = false }
+    // Optional: Skill Tree (RPG Series) and Pufferfish's Skills for the skill tab (compat.skilltree)
+    compileOnly("maven.modrinth:skill-tree:${skill_tree_version}") { transitive = false }
+    compileOnly("maven.modrinth:skills:${puffish_skills_version}") { transitive = false }
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

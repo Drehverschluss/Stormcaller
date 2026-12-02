@@ -47,5 +47,9 @@ CurseforgeSachen/
 *-Prompt.txt
 libs/
 
+### Run folders (root and modules; run/ and run-server/ match in every module too)
+runs/
+!**/src/**/runs/
+
 ### Probe test (dedicated server dir)
 run-server/
