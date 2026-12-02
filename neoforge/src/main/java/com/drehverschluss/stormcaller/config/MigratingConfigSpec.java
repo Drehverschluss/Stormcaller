@@ -44,7 +44,7 @@ final class MigratingConfigSpec implements IConfigSpec {
     @Override
     public void correct(CommentedConfig config) {
         rename(config, StormcallerConfig.RICOCHET_SECTION, StormcallerConfig.RICOCHET_FIX_ALL_SPELLS_OLD_KEY,
-                StormcallerConfig.RICOCHET_FIX_ALL_SPELLS_KEY);
+                StormcallerConfig.RICOCHET_FIX_ALL_SPELLS.name());
         spec.correct(config);
     }
 
