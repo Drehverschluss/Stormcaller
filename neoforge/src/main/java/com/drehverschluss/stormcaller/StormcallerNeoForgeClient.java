@@ -5,7 +5,7 @@ import com.drehverschluss.stormcaller.client.StormElementalRenderer;
 import com.drehverschluss.stormcaller.entity.StormcallerEntities;
 import com.drehverschluss.stormcaller.fx.client.StoredChargeHud;
 import com.drehverschluss.stormcaller.fx.client.StormbringerStaffRenderer;
-import com.drehverschluss.stormcaller.fx.client.StormcallerClientConfigSpec;
+import com.drehverschluss.stormcaller.config.TomlMigration;
 import com.drehverschluss.stormcaller.shock.StormcallerEffects;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,7 +14,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -25,7 +24,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 @Mod(value = Stormcaller.MODID, dist = Dist.CLIENT)
 public class StormcallerNeoForgeClient {
     public StormcallerNeoForgeClient(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.CLIENT, StormcallerClientConfigSpec.SPEC);
+        TomlMigration.client();
         modEventBus.addListener(FMLClientSetupEvent.class, event -> {
             StormcallerClient.setup();
             event.enqueueWork(StormcallerClient::setupMainThread);

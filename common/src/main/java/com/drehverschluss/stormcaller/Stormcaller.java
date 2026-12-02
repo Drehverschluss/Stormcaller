@@ -1,5 +1,6 @@
 package com.drehverschluss.stormcaller;
 
+import com.drehverschluss.stormcaller.config.StormcallerConfigs;
 import com.drehverschluss.stormcaller.attribute.StormcallerAttributes;
 import com.drehverschluss.stormcaller.compat.WizardMerchantTrades;
 import com.drehverschluss.stormcaller.compat.WizardsTierOne;
@@ -28,7 +29,7 @@ import org.slf4j.Logger;
 
 /**
  * Common entry of Stormcaller: id, logger and the start of all parts, in a fixed order. The loader module calls
- * {@link #init()} from its mod class (NeoForge: {@code StormcallerNeoForge}) after registering the config.
+ * {@link #init()} from its mod class (NeoForge: {@code StormcallerNeoForge}) after taking over old config files.
  */
 public final class Stormcaller {
     public static final String MODID = "stormcaller";
@@ -37,6 +38,8 @@ public final class Stormcaller {
     private Stormcaller() {}
 
     public static void init() {
+        // first: server.json (the loader module has taken over old config files before)
+        StormcallerConfigs.init();
         StormcallerAttributes.register();
         StormcallerEffects.register();
         StormcallerItems.init();

@@ -13,8 +13,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Class lock: the Stormcaller tab counts as a class. A player with a class (a root) in the Class Skills tab of Skill
- * Tree cannot take the Stormcaller root, and the other way round. Switch: {@code [skill_tree] class_lock} in
- * {@code stormcaller-server.toml}.
+ * Tree cannot take the Stormcaller root, and the other way round. Switch: {@code skill_tree.class_lock} in
+ * {@code config/stormcaller/server.json}.
  * <p>
  * Pufferfish's Skills has no event that can cancel an unlock. So the unlock event undoes it right away through the
  * public API ({@code Skill.lock}): the point comes back, the rewards are removed again (Pufferfish's Skills updates the

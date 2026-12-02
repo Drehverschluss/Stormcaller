@@ -1,5 +1,6 @@
 package com.drehverschluss.stormcaller.platform.services;
 
+import java.nio.file.Path;
 import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.Nullable;
 
@@ -20,4 +21,7 @@ public interface IPlatformHelper {
     /** The running server (integrated or dedicated), null while none runs. */
     @Nullable
     MinecraftServer currentServer();
+
+    /** The config folder of the game ({@code config/}). */
+    Path configDir();
 }

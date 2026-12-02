@@ -1,5 +1,6 @@
 package com.drehverschluss.stormcaller;
 
+import com.drehverschluss.stormcaller.client.ConfigClient;
 import com.drehverschluss.stormcaller.client.OriginalArmorPack;
 import com.drehverschluss.stormcaller.client.StormcallerArmorRenderers;
 import com.drehverschluss.stormcaller.compat.skilltree.SkillTab;
@@ -19,6 +20,7 @@ public final class StormcallerClient {
     private StormcallerClient() {}
 
     public static void init() {
+        ConfigClient.init();
         // the robe look of 0.1/0.2 as a built-in resource pack, off by default
         OriginalArmorPack.register();
         ShockTooltips.register();

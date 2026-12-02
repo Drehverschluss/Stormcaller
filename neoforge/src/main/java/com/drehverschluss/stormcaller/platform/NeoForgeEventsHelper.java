@@ -95,6 +95,16 @@ public class NeoForgeEventsHelper implements IEventsHelper {
     }
 
     @Override
+    public void onDatapackReloadedEarly(Consumer<MinecraftServer> listener) {
+        // before Pufferfish's Skills, which reads its skills in the same event at normal priority
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, OnDatapackSyncEvent.class, event -> {
+            if (event.getPlayer() == null) {
+                listener.accept(event.getPlayerList().getServer());
+            }
+        });
+    }
+
+    @Override
     public void onLivingDeath(BiConsumer<LivingEntity, DamageSource> listener) {
         NeoForge.EVENT_BUS.addListener(LivingDeathEvent.class, event -> listener.accept(event.getEntity(), event.getSource()));
     }

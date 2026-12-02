@@ -86,6 +86,8 @@
   "item.stormcaller.wand_lightning": "Lightning Wand",
   "item.stormcaller.wand_netherite_lightning": "Netherite Lightning Wand",
   "itemGroup.stormcaller.general": "Stormcaller",
+  "message.stormcaller.config_broken": "[Stormcaller] %s is not valid JSON (%s). Using the defaults, the file was not changed. See the log.",
+  "message.stormcaller.config_broken_kept": "[Stormcaller] %s is not valid JSON (%s). Keeping the current values, the file was not changed. See the log.",
   "pack.stormcaller.original_armor.description": "The original Stormcaller robes from 0.1/0.2",
   "skill.stormcaller.boost.title": "Storm Attunement",
   "skill.stormcaller.class_lock.blocked": "Locked: you already follow a class in Class Skills.",

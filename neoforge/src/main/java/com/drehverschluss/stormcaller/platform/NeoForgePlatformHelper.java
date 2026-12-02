@@ -1,9 +1,11 @@
 package com.drehverschluss.stormcaller.platform;
 
 import com.drehverschluss.stormcaller.platform.services.IPlatformHelper;
+import java.nio.file.Path;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,5 +34,10 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public MinecraftServer currentServer() {
         return ServerLifecycleHooks.getCurrentServer();
+    }
+
+    @Override
+    public Path configDir() {
+        return FMLPaths.CONFIGDIR.get();
     }
 }

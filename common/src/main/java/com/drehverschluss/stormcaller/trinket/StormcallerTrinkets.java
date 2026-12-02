@@ -12,6 +12,7 @@ import net.spell_engine.rpg_series.config.AttributeModifier;
 import net.spell_engine.rpg_series.config.EffectConfig;
 import net.spell_power.api.SpellPowerMechanics;
 import net.spell_power.api.SpellSchools;
+import com.drehverschluss.stormcaller.config.SafeConfig;
 import net.tiny_config.ConfigManager;
 
 import java.util.LinkedHashMap;
@@ -135,7 +136,7 @@ public final class StormcallerTrinkets {
 
     /** Mod constructor: reads trinkets.json and adds missing item entries (jewelry only). */
     public static void init() {
-        CONFIG.refresh();
+        SafeConfig.refresh(CONFIG);
         if (CONFIG.value.ball_lightning == null) {
             CONFIG.value.ball_lightning = new BallLightning.Config();
         }
@@ -145,7 +146,7 @@ public final class StormcallerTrinkets {
                 CONFIG.value.items.putIfAbsent(def.id().toString(), def.defaults());
             }
         }
-        CONFIG.save();
+        SafeConfig.save(CONFIG);
     }
 
     /** Attributes of a trinket from the config (empty if none). */
@@ -157,7 +158,7 @@ public final class StormcallerTrinkets {
     /** While the status effects are registered: the two relic effects, always (harmless without Curios), values from {@link #CONFIG}. */
     public static void registerEffects() {
         Effects.register(List.of(STATIC_CHARGE, STORM_POWER), CONFIG.value.effects);
-        CONFIG.save();
+        SafeConfig.save(CONFIG);
     }
 
     /** Called while the items are registered: only with Curios. */

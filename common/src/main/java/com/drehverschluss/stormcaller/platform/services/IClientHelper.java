@@ -17,6 +17,9 @@ public interface IClientHelper {
     /** This client leaves a server. */
     void onClientLoggingOut(Runnable listener);
 
+    /** The resources were reloaded (F3+T, resource packs changed, once at startup). Runs on the main thread. */
+    void onResourcesReloaded(Runnable listener);
+
     @FunctionalInterface
     interface LevelRender {
         /**

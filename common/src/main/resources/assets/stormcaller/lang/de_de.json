@@ -86,6 +86,8 @@
   "item.stormcaller.wand_lightning": "Blitz-Zauberstab",
   "item.stormcaller.wand_netherite_lightning": "Blitz-Netheritezauberstab",
   "itemGroup.stormcaller.general": "Stormcaller",
+  "message.stormcaller.config_broken": "[Stormcaller] %s ist kein gültiges JSON (%s). Es gelten die Standardwerte, die Datei bleibt unverändert. Mehr im Log.",
+  "message.stormcaller.config_broken_kept": "[Stormcaller] %s ist kein gültiges JSON (%s). Die bisherigen Werte bleiben, die Datei bleibt unverändert. Mehr im Log.",
   "pack.stormcaller.original_armor.description": "Die ursprünglichen Stormcaller-Roben aus 0.1/0.2",
   "skill.stormcaller.boost.title": "Sturmverbundenheit",
   "skill.stormcaller.class_lock.blocked": "Gesperrt: Du hast schon eine Klasse unter „Class Skills“.",

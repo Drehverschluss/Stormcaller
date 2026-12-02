@@ -9,6 +9,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.spell_engine.api.spell.summon.SummonedEntities;
 import net.spell_engine.api.spell.summon.SummonedEntityConfig;
 import net.spell_power.api.SpellSchools;
+import com.drehverschluss.stormcaller.config.SafeConfig;
 import net.tiny_config.ConfigManager;
 
 /**
@@ -85,7 +86,7 @@ public final class StormcallerEntities {
 
     /** While the entity types are registered. */
     public static void registerEntities() {
-        SUMMON_CONFIG.refresh();
+        SafeConfig.refresh(SUMMON_CONFIG);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, STORM_CLOUD_ID, STORM_CLOUD);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, STATIC_FIELD_ID, STATIC_FIELD);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, STORM_ELEMENTAL_ID, STORM_ELEMENTAL);
@@ -95,6 +96,6 @@ public final class StormcallerEntities {
             SummonedEntityConfig.Entry entry = SUMMON_CONFIG.value.entryFor(id);
             return entry != null ? entry : defaults().entryFor(id);
         });
-        SUMMON_CONFIG.save();
+        SafeConfig.save(SUMMON_CONFIG);
     }
 }
