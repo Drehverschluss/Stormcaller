@@ -53,3 +53,4 @@ runs/
 
 ### Probe test (dedicated server dir)
 run-server/
+run-prod*/

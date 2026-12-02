@@ -4,7 +4,11 @@
   "package": "com.drehverschluss.stormcaller.mixin.fabric",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "PlayerAttributesMixin"
+    "ItemStackModifiersMixin",
+    "LivingEntityEventsMixin",
+    "PlayerAttributesMixin",
+    "PlayerEventsMixin",
+    "ServerPlayerEventsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

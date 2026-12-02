@@ -45,6 +45,7 @@ public final class SafeConfig {
             if (text.isBlank()) {
                 // tiny_config would read null as the value; an empty file has nothing to keep, so it gets the defaults
                 Stormcaller.LOGGER.info("Stormcaller config: {} is empty, writing the defaults", display);
+                stampSchemaVersion(manager);
                 manager.save();
                 ConfigProblems.clear(display);
                 return;
@@ -67,9 +68,21 @@ public final class SafeConfig {
                         manager.requiredSchemaVersion);
                 JsonConfigFile.backup(path);
             }
+        } else {
+            stampSchemaVersion(manager);
         }
         ConfigProblems.clear(display);
         manager.refresh();
+    }
+
+    /**
+     * A new file gets the schema version the manager needs. tiny_config only sets it when it reads an existing file, so a
+     * file it creates would say {@code schema_version 0} and count as outdated at the next start (warning and .bak).
+     */
+    private static void stampSchemaVersion(ConfigManager<?> manager) {
+        if (manager.value instanceof Versionable versionable && manager.requiredSchemaVersion > 0) {
+            versionable.setSchemaVersion(manager.requiredSchemaVersion);
+        }
     }
 
     /** Instead of {@code manager.save()}: does nothing for a file that was not valid JSON. */

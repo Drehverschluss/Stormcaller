@@ -77,6 +77,7 @@ public final class StormcallerConfigs {
         ConfigSpec spec = StormcallerConfig.SPEC;
         ConfigValues before = server;
         ConfigValues now;
+        boolean broke = false;
         switch (SERVER_FILE.load()) {
             case JsonConfigFile.Loaded loaded -> {
                 ConfigProblems.clear(spec.displayPath());
@@ -95,10 +96,12 @@ public final class StormcallerConfigs {
                 Stormcaller.LOGGER.error("Stormcaller config: {} is not valid JSON ({}). {}; the file was not changed.",
                         spec.displayPath(), broken.detail(), reload ? "Keeping the values in effect" : "Using the defaults");
                 now = reload ? before : ConfigValues.defaults(spec);
+                broke = true;
             }
         }
         server = now;
-        if (reload) {
+        // a broken file was not read: the error above says that the values stay, "reloaded, no changes" would mislead
+        if (reload && !broke) {
             List<String> changes = now.changesFrom(before, false);
             Stormcaller.LOGGER.info("Stormcaller config {}: reloaded, {}", spec.displayPath(),
                     changes.isEmpty() ? "no changes" : "changed: " + String.join(", ", changes));
