@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.drehverschluss.stormcaller.mixin.fabric",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerAttributesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

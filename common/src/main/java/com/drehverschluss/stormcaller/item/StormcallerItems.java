@@ -9,6 +9,7 @@ import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -43,6 +44,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
@@ -204,9 +206,7 @@ public final class StormcallerItems {
         weapons.add(staffStormbringer);
         Weapon.register(config.weapons, weapons, TAB_KEY);
 
-        Holder<SoundEvent> equipSound = BuiltInRegistries.SOUND_EVENT.getHolder(ROBE_EQUIP_SOUND)
-                .<Holder<SoundEvent>>map(h -> h)
-                .orElse(SoundEvents.ARMOR_EQUIP_LEATHER);
+        Holder<SoundEvent> equipSound = robeEquipSound();
         Holder<ArmorMaterial> materialT2 = material("lightning_robe", ENCHANTABILITY_T2, equipSound, copper);
         Holder<ArmorMaterial> materialT3 = material("netherite_lightning_robe", ENCHANTABILITY_T3, equipSound, netherite);
 
@@ -286,6 +286,24 @@ public final class StormcallerItems {
         return new ArmorSetConfig.Piece(armor).addAll(List.of(
                 AttributeModifier.multiply(SpellSchools.LIGHTNING.id, lightning),
                 AttributeModifier.multiply(StormcallerAttributes.SHOCK_CHANCE_ID, shockChance)));
+    }
+
+    /**
+     * The robe equip sound of Wizards. NeoForge registers all sounds before the items, so it is there. Fabric starts the
+     * mods in id order (Stormcaller before Wizards): then the holder is a forward reference that Wizards binds when it
+     * registers the sound a moment later. Without Wizards the leather sound.
+     */
+    @SuppressWarnings("unchecked")
+    private static Holder<SoundEvent> robeEquipSound() {
+        Optional<Holder.Reference<SoundEvent>> registered = BuiltInRegistries.SOUND_EVENT.getHolder(ROBE_EQUIP_SOUND);
+        if (registered.isPresent()) {
+            return registered.get();
+        }
+        if (!Services.PLATFORM.isModLoaded(ROBE_EQUIP_SOUND.getNamespace())) {
+            return SoundEvents.ARMOR_EQUIP_LEATHER;
+        }
+        return ((WritableRegistry<SoundEvent>) BuiltInRegistries.SOUND_EVENT).createRegistrationLookup()
+                .getOrThrow(ResourceKey.create(Registries.SOUND_EVENT, ROBE_EQUIP_SOUND));
     }
 
     private static Holder<ArmorMaterial> material(String name, int enchantability, Holder<SoundEvent> equipSound, Supplier<Ingredient> repair) {

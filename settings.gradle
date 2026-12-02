@@ -2,6 +2,30 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
+        // Fabric Loom and its tools (net.fabricmc.unpick etc. need the subgroups)
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Fabric'
+                    url = uri('https://maven.fabricmc.net')
+                }
+            }
+            filter {
+                includeGroupAndSubgroups('net.fabricmc')
+                includeGroup('fabric-loom')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Sponge'
+                    url = uri('https://repo.spongepowered.org/repository/maven-public')
+                }
+            }
+            filter {
+                includeGroupAndSubgroups('org.spongepowered')
+            }
+        }
     }
 }
 
@@ -9,7 +33,8 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-// MultiLoader layout (jaredlll08/MultiLoader-Template, branch 1.21.1). The fabric module follows later.
+// MultiLoader layout (jaredlll08/MultiLoader-Template, branch 1.21.1): common code plus one module per loader.
 rootProject.name = 'Stormcaller'
 include('common')
 include('neoforge')
+include('fabric')

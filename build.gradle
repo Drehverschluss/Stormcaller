@@ -1,5 +1,7 @@
 plugins {
     // Plugin versions for all modules; the modules apply them via buildSrc (multiloader-common, multiloader-loader).
+    // Loom 1.15 is the newest Loom that runs on Gradle 9.2.
+    id 'fabric-loom' version "${loom_version}" apply false
     id 'net.neoforged.moddev' version '2.0.148' apply false
 }
 

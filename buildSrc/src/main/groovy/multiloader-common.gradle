@@ -97,9 +97,22 @@ processResources {
             'puffish_skills_version_range' : puffish_skills_version_range,
             'combat_roll_version_range'    : combat_roll_version_range,
             'betterend_version_range'      : betterend_version_range,
+            // fabric.mod.json
+            'fabric_loader_version_range'   : fabric_loader_version_range,
+            'fabric_api_version_range'      : fabric_api_version_range,
+            'fabric_minecraft_version_range': fabric_minecraft_version_range,
+            'spell_engine_fabric_range'     : spell_engine_fabric_range,
+            'spell_power_fabric_range'      : spell_power_fabric_range,
+            'wizards_fabric_range'          : wizards_fabric_range,
+            'armor_model_api_fabric_range'  : armor_model_api_fabric_range,
+            'skill_tree_fabric_range'       : skill_tree_fabric_range,
+            'puffish_skills_fabric_range'   : puffish_skills_fabric_range,
+            'trinkets_fabric_range'         : trinkets_fabric_range,
+            'combat_roll_fabric_range'      : combat_roll_fabric_range,
+            'betterend_fabric_range'        : betterend_fabric_range,
     ]
 
-    filesMatching(['META-INF/neoforge.mods.toml']) {
+    filesMatching(['META-INF/neoforge.mods.toml', 'fabric.mod.json']) {
         expand expandProps
     }
     inputs.properties(expandProps)
