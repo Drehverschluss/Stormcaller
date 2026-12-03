@@ -16,7 +16,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Payload types through {@link PayloadTypeRegistry#playS2C()} (both sides, mod init). The client handlers are kept in
- * {@link #CLIENT_RECEIVERS}; the Fabric client entry registers them with {@code ClientPlayNetworking} (ML5). The handler
+ * {@link #CLIENT_RECEIVERS}; the Fabric client entry ({@code StormcallerFabricClient})
+ * registers them with {@code ClientPlayNetworking}. The handler
  * then runs on the client main thread, like on NeoForge.
  */
 public class FabricNetworkHelper implements INetworkHelper {

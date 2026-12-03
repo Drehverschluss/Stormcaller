@@ -18,12 +18,16 @@
   "entrypoints": {
     "main": [
       "com.drehverschluss.stormcaller.StormcallerFabric"
+    ],
+    "client": [
+      "com.drehverschluss.stormcaller.StormcallerFabricClient"
     ]
   },
   "mixins": [
     "${mod_id}.mixins.json",
     "${mod_id}.skills.mixins.json",
-    "${mod_id}.fabric.mixins.json"
+    "${mod_id}.fabric.mixins.json",
+    "${mod_id}.fabric.client.mixins.json"
   ],
   "accessWidener": "${mod_id}.accesswidener",
   "depends": {

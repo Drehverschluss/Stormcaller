@@ -7,3 +7,6 @@ accessible class net/minecraft/client/renderer/RenderType$CompositeState
 # Offers of the Wizard Merchant (compat.WizardMerchantTrades)
 accessible class net/minecraft/world/entity/npc/VillagerTrades$ItemsForEmeralds
 accessible class net/minecraft/world/entity/npc/VillagerTrades$EnchantedItemForEmeralds
+# Stormbringer Staff on Fabric (fabric module, fx.client.StormbringerStaffRenderer): draws its model layers like a normal
+# item model. NeoForge makes this method public itself, the access transformer of common does not need it.
+accessible method net/minecraft/client/renderer/entity/ItemRenderer renderModelLists (Lnet/minecraft/client/resources/model/BakedModel;Lnet/minecraft/world/item/ItemStack;IILcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;)V
