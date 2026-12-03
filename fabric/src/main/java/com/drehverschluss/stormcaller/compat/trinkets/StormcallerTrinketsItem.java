@@ -6,6 +6,7 @@ import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import dev.emi.trinkets.api.SlotReference;
 import dev.emi.trinkets.api.Trinket;
+import java.util.UUID;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -35,9 +36,13 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  */
 public class StormcallerTrinketsItem extends StormcallerTrinketItem implements Trinket {
-    /** Last unequip on the server: entity, slot and tick, to recognise a data-only change of the same item. */
+    /**
+     * Last unequip on the server: entity (by UUID, so no dead, unloaded or logged-out entity is kept in memory), slot,
+     * item and tick, to recognise a data-only change of the same item. One fixed set of fields, it cannot grow; the client
+     * side never reads or writes it (also not in single player, where both sides share these statics).
+     */
     @Nullable
-    private static LivingEntity lastEntity;
+    private static UUID lastEntity;
     @Nullable
     private static String lastSlot;
     @Nullable
@@ -60,7 +65,7 @@ public class StormcallerTrinketsItem extends StormcallerTrinketItem implements T
     @Override
     public void onUnequip(ItemStack stack, SlotReference slot, LivingEntity entity) {
         if (!entity.level().isClientSide()) {
-            lastEntity = entity;
+            lastEntity = entity.getUUID();
             lastSlot = slot.getId();
             lastItem = stack.getItem();
             lastTime = entity.level().getGameTime();
@@ -73,7 +78,7 @@ public class StormcallerTrinketsItem extends StormcallerTrinketItem implements T
         if (level.isClientSide()) {
             return;
         }
-        boolean sameItem = entity == lastEntity && slot.getId().equals(lastSlot) && stack.is(lastItem)
+        boolean sameItem = entity.getUUID().equals(lastEntity) && slot.getId().equals(lastSlot) && stack.is(lastItem)
                 && level.getGameTime() == lastTime;
         lastEntity = null;
         lastSlot = null;
