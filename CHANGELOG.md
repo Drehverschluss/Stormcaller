@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- **Stormcaller now runs on Fabric 1.21.1 too.** The Fabric version has the same content as the NeoForge version: all spells, shock, robes, weapons, jewelry and relics, the skill tree nodes, loot, trades, advancements, the built-in Stormcaller_Original_Armor resource pack and shader support (Iris). I tested both versions side by side with the same scripts, and damage, shock, stun, Ball Lightning, the skill tree nodes, recipes, advancements and the loot tables came out the same.
+- On Fabric it needs Fabric API (0.115.6 or newer) and the Fabric versions of Wizards, Spell Engine, Spell Power Attributes and Armor Model API. It runs natively on Fabric: no Architectury, no Forgified Fabric API and no Sinytra Connector.
+- On Fabric the rings, amulets and relics use [Trinkets](https://modrinth.com/mod/trinkets) instead of Curios API. It is optional like Curios: without it these items do not exist. The slots come from Spell Engine: one ring, one necklace and one spell trinket slot, as many as with Curios on NeoForge.
+- On Fabric the Stormbringer Staff looks the same as on NeoForge: flat icon in the inventory, 3D model with a glowing crystal and crystal arcs in the hand.
+- Optional on Fabric: Skill Tree (RPG Series), Combat Roll and Better End (New Dawn) for the Amber Lightning Staff, like on NeoForge.
+
+### Changed
+
+- **The two TOML configs are now JSON files:** `config/stormcaller/server.json` and `config/stormcaller/client.json`, next to the five JSON configs that were already there. They have the same sections, keys and defaults, and every section explains its values with default and range in a `_comment` entry. Both loaders use the same files.
+- **Your old values are taken over on the first start (NeoForge):** as long as `server.json` or `client.json` does not exist, Stormcaller reads `config/stormcaller-server.toml` and `config/stormcaller-client.toml` (or the files in `defaultconfigs/` if there are none in `config/`), writes the JSON files and renames the TOML files to `.toml.migrated`. The log lists every value that differs from the default. A TOML file that comes back later is not read anymore; the log says so.
+- A per-world file in `saves/<world>/serverconfig/` is not taken over, because `server.json` counts for every world. The log names such a file on every server start; copy its values into `server.json` by hand.
+- Server values now take effect on `/reload` and reach every player right away, no new login needed. The section `wizards_tier_one` still needs a server restart.
+- Client values take effect on restart or when the resources are reloaded (F3+T), not on saving the file anymore.
+- Modpacks ship `config/stormcaller/server.json` and `client.json` directly; `defaultconfigs/` is not used for them.
+- **New file names:** `stormcaller-neoforge-0.5.0+1.21.1.jar` and `stormcaller-fabric-0.5.0+1.21.1.jar` (before: `stormcaller-0.4.1.jar`). Remove the old jar from the `mods` folder when you update. Item ids, tags, spell ids and the pack id of the built-in resource pack on NeoForge stay the same.
+
+### Fixed
+
+- A Stormcaller config file with a syntax error (`server.json`, `client.json`, `equipment.json`, `effects.json`, `summoned_entities.json`, `trinkets.json` or `tweaks.json`) is no longer replaced with the defaults. The file stays as it is, the defaults (after `/reload`: the values in effect before) apply until it is fixed, and the log and a chat line for operators say what is wrong.
+- A value out of range is set to the nearest allowed value instead of the default. Whenever a value had to be changed or removed, the file as it was is kept as a `.bak`.
+
 ## 0.4.1
 
 - **Fix: Lightning Bolt and Chain Lightning lost jumps in tight groups.** Against 3 enemies standing close together, Lightning Bolt hit only 2 of them, also with Arc Jump or a full Stored Charge. The cause is in Spell Engine: after a jump, its hit check stops at the nearest enemy on the way, even one the bolt has already hit. That enemy hid the next target, and the fast bolt flew past it. The ricochet fix now leaves the enemies that were already hit out of that check. In my tests:

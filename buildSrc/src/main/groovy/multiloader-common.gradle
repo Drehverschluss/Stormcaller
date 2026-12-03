@@ -98,6 +98,7 @@ processResources {
             'combat_roll_version_range'    : combat_roll_version_range,
             'betterend_version_range'      : betterend_version_range,
             // fabric.mod.json
+            'mod_description_fabric'        : mod_description_fabric,
             'fabric_loader_version_range'   : fabric_loader_version_range,
             'fabric_api_version_range'      : fabric_api_version_range,
             'fabric_minecraft_version_range': fabric_minecraft_version_range,

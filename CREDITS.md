@@ -39,15 +39,17 @@ the RPG Series mods are copied.
 ## Mods Stormcaller works with (not bundled)
 
 Stormcaller contains no code, textures, models, sounds or translations of these mods. It is compiled against the APIs
-listed below and otherwise only refers to their ids (items, spells, tags, sounds, models, `neoforge:mod_loaded`
-conditions).
+listed below and otherwise only refers to their ids (items, spells, tags, sounds, models, `neoforge:mod_loaded` and
+`fabric:load_conditions` conditions). Unless a line says otherwise, a mod is used the same way on NeoForge and on Fabric.
 
 - [Wizards (RPG Series)](https://www.curseforge.com/minecraft/mc-mods/wizards) by Daedelus (All Rights Reserved):
   required. Its items (Wizard Robe, Wizard Staff), the Wizard Merchant, tags, a model and a sound are used by id. Not
   bundled.
 - [Spell Engine](https://www.curseforge.com/minecraft/mc-mods/spell-engine) by Daedelus (GPL-3.0): required. Compiled
   against its API; spells, items, equipment sets and loot run on it. Not bundled.
-- Tiny Config by Daedelus (CC0-1.0): comes with Spell Engine; the JSON configs use it. Not bundled.
+- Tiny Config by Daedelus (CC0-1.0): comes with Spell Engine; five of the JSON configs (`equipment.json`, `effects.json`,
+  `summoned_entities.json`, `trinkets.json`, `tweaks.json`) use it. `server.json` and `client.json` are written by
+  Stormcaller's own code. Not bundled.
 - [Spell Power Attributes](https://www.curseforge.com/minecraft/mc-mods/spell-power) by Daedelus (GPL-3.0): required.
   The lightning school, its attribute and damage type. Compiled against it, not bundled.
 - [Armor Model API](https://www.curseforge.com/minecraft/mc-mods/armor-model-api) by Daedelus (MIT): required. Draws the
@@ -67,22 +69,38 @@ conditions).
 - No files of Skill Tree, More RPG Classes – Skill Tree or Pufferfish's Skills are copied or bundled:
   the class branch, the Lightning Bolt nodes, their spell files and the layout files (`class_branch.json`,
   `weapon_branch.json`) are my own. Their nodes, tabs and ids are only read while the game runs.
-- [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) by C4 (LGPL-3.0-or-later): optional. Compiled
-  against its API for the jewelry and relics. Not bundled.
-- Accessories by Blodhgarm, chyzman, Dr.Zeal and its Curios compatibility layer (MIT): optional, no direct use. Not
-  bundled.
+- [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) by C4 (LGPL-3.0-or-later): optional, NeoForge only.
+  Compiled against its API for the jewelry and relics. Not bundled.
+- Accessories by Blodhgarm, chyzman, Dr.Zeal and its Curios compatibility layer (MIT): optional, NeoForge only, no
+  direct use. Not bundled.
+- [Trinkets](https://www.curseforge.com/minecraft/mc-mods/trinkets) by Emi and C4 (MIT): optional, Fabric only. Compiled
+  against its API for the jewelry and relics. The slots come from Spell Engine's built-in Trinkets data; Stormcaller has
+  no slot data of its own. Not bundled.
 - [Combat Roll](https://www.curseforge.com/minecraft/mc-mods/combat-roll) by Daedelus (GPL-3.0): optional. Two passives
   of the Stormcaller branch use Spell Engine's roll trigger, which Combat Roll fires. Not bundled.
-- [Better End](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge) by quiqueck, paulevs and others (MIT,
-  CC BY-NC-SA 4.0 for some assets): optional. Its Amber Gem and Aeternium Ingot are used by id in one recipe, the Amber Gem
-  also as repair material. Not bundled.
+- [BetterEnd: New Dawn](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge) by quiqueck, paulevs and others
+  (MIT, CC BY-NC-SA 4.0 for some assets): optional, on NeoForge and Fabric (the Fabric files have other version
+  numbers). Its Amber Gem and Aeternium Ingot are used by id in one recipe, the Amber Gem also as repair material. Not
+  bundled.
 - [Better Combat](https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus) by Daedelus (All Rights
   Reserved): recommended. The weapon files refer to its presets `bettercombat:wand` and `bettercombat:staff`. Not
   bundled.
-- [RunelessRPG](https://www.curseforge.com/minecraft/mc-mods/runelessrpg) by Drehverschluss (MIT): recommended. No
-  direct use; it gives the lightning spells mana costs by their tier. Not bundled.
+- [RunelessRPG](https://www.curseforge.com/minecraft/mc-mods/runelessrpg) by Drehverschluss (MIT): recommended, NeoForge
+  only. No direct use; it gives the lightning spells mana costs by their tier. Not bundled.
 - Other ids that are only used in optional tag entries: `#c:bosses`, `#mrpg_lib:stun_immune` (More RPG Library),
   `#wizards:armor_type/generic_robes`, `#rpg_series:*` loot tags.
+
+## Loaders, libraries and build (not bundled)
+
+- [NeoForge](https://neoforged.net) (LGPL-2.1): the loader of the NeoForge version. Stormcaller uses the
+  [NightConfig](https://github.com/TheElectronWill/night-config) library that comes with NeoForge (LGPL-3.0) only to
+  read the old TOML configs of 0.4.1 once. Not bundled.
+- [Fabric Loader](https://fabricmc.net) by FabricMC (Apache-2.0): the loader of the Fabric version. Not bundled.
+- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) by FabricMC (Apache-2.0): required for the Fabric
+  version. Compiled against it for events, networking and built-in packs. Not bundled.
+- [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template) by Jared (jaredlll08) and contributors
+  (CC0-1.0): the Gradle setup with the modules `common`, `neoforge` and `fabric` is based on it. Only the build scripts
+  come from it; nothing of it is in the jars.
 
 ## License
 

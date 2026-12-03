@@ -69,7 +69,7 @@ config="${mod_id}.skills.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    # Optional: the Stormcaller skill tab
+    # Optional: the Stormcaller class in the Class Skills tab, the Lightning Bolt nodes, or the separate Stormcaller tab
     modId="skill_tree_rpgs"
     type="optional"
     versionRange="${skill_tree_version_range}"
@@ -77,7 +77,7 @@ config="${mod_id}.skills.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    # Optional: the skill tab runs on Pufferfish's Skills (comes with Skill Tree)
+    # Optional: the skill tabs run on Pufferfish's Skills (comes with Skill Tree)
     modId="puffish_skills"
     type="optional"
     versionRange="${puffish_skills_version_range}"
@@ -93,7 +93,7 @@ config="${mod_id}.skills.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    # Optional: the roll passives of the skill tab (Static Trap, Charged Roll) are triggered by a combat roll
+    # Optional: the roll passives of the Stormcaller branch (Static Trap, Charged Roll) are triggered by a combat roll
     modId="combat_roll"
     type="optional"
     versionRange="${combat_roll_version_range}"
