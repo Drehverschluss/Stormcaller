@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description_fabric}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/stormcaller-rpg-series-plus",
+    "sources": "https://github.com/Drehverschluss/Stormcaller",
+    "issues": "https://github.com/Drehverschluss/Stormcaller/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "stormcaller_logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.drehverschluss.stormcaller.StormcallerFabric"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}.skills.mixins.json",
+    "${mod_id}.fabric.mixins.json"
+  ],
+  "accessWidener": "${mod_id}.accesswidener",
+  "depends": {
+    "fabricloader": "${fabric_loader_version_range}",
+    "fabric-api": "${fabric_api_version_range}",
+    "minecraft": "${fabric_minecraft_version_range}",
+    "java": ">=17",
+    "spell_engine": "${spell_engine_fabric_range}",
+    "spell_power": "${spell_power_fabric_range}",
+    "wizards": "${wizards_fabric_range}",
+    "armor_model_api": "${armor_model_api_fabric_range}"
+  },
+  "suggests": {
+    "runes": "${runes_fabric_range}",
+    "skill_tree_rpgs": "${skill_tree_fabric_range}",
+    "puffish_skills": "${puffish_skills_fabric_range}",
+    "trinkets": "${trinkets_fabric_range}",
+    "combatroll": "${combat_roll_fabric_range}",
+    "betterend": "${betterend_fabric_range}"
+  }
+}

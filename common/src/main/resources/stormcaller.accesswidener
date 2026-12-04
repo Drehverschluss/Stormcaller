@@ -1,0 +1,5 @@
+accessWidener v2 named
+# Fabric only (the fabric module reads it through Loom). The same entry as common/accesstransformer.cfg, which only serves
+# the compile of common; Forge opens it with its own access transformer.
+# FxRenderTypes: RenderType.create with all arguments (private in vanilla 1.20.1)
+accessible method net/minecraft/client/renderer/RenderType create (Ljava/lang/String;Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;IZZLnet/minecraft/client/renderer/RenderType$CompositeState;)Lnet/minecraft/client/renderer/RenderType$CompositeRenderType;

@@ -42,3 +42,4 @@ plugins {
 rootProject.name = 'Stormcaller'
 include('common')
 include('forge')
+include('fabric')

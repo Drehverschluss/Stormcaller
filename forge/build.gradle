@@ -55,6 +55,11 @@ dependencies {
     modCompileOnly("maven.modrinth:curios:${curios_version}") { transitive = false }
 }
 
+processResources {
+    // The access widener in common is for the fabric module only (Forge opens the same entry itself)
+    exclude("${mod_id}.accesswidener")
+}
+
 tasks.named('jar', Jar).configure {
     // Forge 1.20.1 reads the mixin configs from the manifest ([[mixins]] in mods.toml only exists on NeoForge)
     manifest.attributes('MixinConfigs': "${mod_id}.mixins.json,${mod_id}.skills.mixins.json")

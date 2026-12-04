@@ -96,7 +96,8 @@ public final class WizardsTierOne {
                             AttributeModifier.Operation.ADDITION) : null);
         }
         MinecraftServer server = Services.PLATFORM.currentServer();
-        if (server != null) {
+        // no player list yet: the server start on Fabric comes before the server makes it (Forge: list there, empty)
+        if (server != null && server.getPlayerList() != null) {
             server.execute(() -> refreshPlayers(server));
         }
     }

@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.puffish.skillsmod.api.config.ConfigContext;
@@ -110,7 +111,7 @@ public final class ClassBranchHook {
             long start = System.nanoTime();
             Extended extended = extend(reader, resources, namespace, id, position, context, choice);
             if (extended.result().getSuccess().isPresent()) {
-                original.getSuccess().get().dispose(new DisposeContext(Services.PLATFORM.currentServer()));
+                dispose(original.getSuccess().get());
                 injected = true;
                 Stormcaller.LOGGER.info("Stormcaller skills: Class Skills tab of Skill Tree ({}), {} ({} ms).", choice.reason(),
                         extended.description(), (System.nanoTime() - start) / 1_000_000);
@@ -143,7 +144,7 @@ public final class ClassBranchHook {
             long start = System.nanoTime();
             Extended extended = extendWeapon(reader, resources, namespace, id, position, context);
             if (extended.result().getSuccess().isPresent()) {
-                original.getSuccess().get().dispose(new DisposeContext(Services.PLATFORM.currentServer()));
+                dispose(original.getSuccess().get());
                 Stormcaller.LOGGER.info("Stormcaller skills: Lightning Bolt nodes in {} ({} ms): {}.", choice.reason(),
                         (System.nanoTime() - start) / 1_000_000, extended.description());
                 return extended.result();
@@ -206,6 +207,19 @@ public final class ClassBranchHook {
     }
 
     private record Extended(Result<CategoryConfig, Problem> result, String description) {}
+
+    /**
+     * Frees the original tab that the extended one replaces (its rewards on the players). Only while the server has a
+     * player list: on Fabric Pufferfish's Skills loads at SERVER_STARTING, before the server made its player list (Forge:
+     * ServerStartingEvent, list there but empty). At that point no player holds anything of the tab, so there is nothing
+     * to free.
+     */
+    private static void dispose(CategoryConfig category) {
+        MinecraftServer server = Services.PLATFORM.currentServer();
+        if (server != null && server.getPlayerList() != null) {
+            category.dispose(new DisposeContext(server));
+        }
+    }
 
     private static Extended extend(ConfigReader reader, ResourceManager resources, String namespace, String id, int position,
                                    ConfigContext context, SkillTreeVariant.Choice choice) throws Exception {

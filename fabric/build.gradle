@@ -1,0 +1,61 @@
+plugins {
+    id 'multiloader-loader'
+    id 'fabric-loom'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft_version}:${parchment_mappings_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // Fabric API: events, networking, built-in packs, data attachments, creative tab builder
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // The common sources are compiled again here, against the Fabric jars of the RPG Series (Loom remaps them to Mojang
+    // names; the API is the same as on Forge, see Konzept MB1). Compile-only, never shipped.
+    modCompileOnly("maven.modrinth:spell-engine:${spell_engine_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:spell-power:${spell_power_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:wizards:${wizards_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:armor-model-api:${armor_model_api_fabric_version}") { transitive = false }
+    // tiny_config (ConfigManager for the JSON configs), shipped jar-in-jar by Spell Engine
+    modCompileOnly("maven.modrinth:tiny-config:${tiny_config_fabric_version}") { transitive = false }
+    // Optional: Skill Tree (RPG Series) and Pufferfish's Skills for the Stormcaller skill tab (compat.skilltree)
+    modCompileOnly("maven.modrinth:skill-tree:${skill_tree_fabric_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:skills:${puffish_skills_fabric_version}") { transitive = false }
+
+    // Dev runs only: the Fabric test mods from libs/test-fabric (Fabric API comes from the line above). Loom does not
+    // load the jar-in-jar libraries of local files in dev runs, so those come separately from libs/test-fabric/nested
+    // (unpacked from the same Modrinth jars). MixinExtras comes with Fabric Loader, nothing to ship.
+    def fabricLibs = rootProject.file('libs/test-fabric')
+    modLocalRuntime fileTree(dir: fabricLibs, include: '*.jar', exclude: ['fabric-api-*.jar'])
+    modLocalRuntime fileTree(dir: new File(fabricLibs, 'nested'), include: '*.jar')
+}
+
+loom {
+    // RenderType.create (FxRenderTypes); the same entry as common/accesstransformer.cfg, which only serves the compile of
+    // common with ModDevGradle (Forge opens it itself)
+    accessWidenerPath = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+
+    runs {
+        // Own run folder fabric/run/ (the Forge server runs in run-prod/), so worlds and configs never mix.
+        client {
+            client()
+            setConfigName('Fabric Client')
+            runDir('run')
+            programArgs('--width', '1600', '--height', '900')
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            runDir('run')
+        }
+    }
+}
+
+// Separate jar per loader, like the RPG Series: stormcaller-fabric-<mod_version>+<minecraft_version>.jar (remapJar,
+// intermediary names). The version in fabric.mod.json is the same as in mods.toml (<mod_version>+<minecraft_version>).
+base {
+    archivesName = "${mod_id}-fabric"
+}
