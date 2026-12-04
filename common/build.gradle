@@ -1,0 +1,48 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+legacyForge {
+    // common compiles against vanilla Minecraft (MCP) only: no Forge classes here.
+    mcpVersion = minecraft_version
+    // What Forge opens with its own access transformer and common needs (only for compiling, not in the jar)
+    accessTransformers.from(file('accesstransformer.cfg').absolutePath)
+    parchment {
+        minecraftVersion = parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+    }
+}
+
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    // MixinExtras (@WrapOperation): the Forge jar ships it jar-in-jar (forge module), Fabric Loader bundles it
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextras_version}"))
+
+    // RPG Series and optional mods: the Forge jars, remapped from SRG to Mojang names by MDG Legacy (same API as the
+    // Fabric jars). Compile only, never shipped.
+    modCompileOnly("maven.modrinth:spell-engine:${spell_engine_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:spell-power:${spell_power_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:wizards:${wizards_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:armor-model-api:${armor_model_api_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:tiny-config:${tiny_config_version}") { transitive = false }
+    // Optional: Skill Tree (RPG Series) and Pufferfish's Skills for the skill tab
+    modCompileOnly("maven.modrinth:skill-tree:${skill_tree_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:skills:${puffish_skills_version}") { transitive = false }
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

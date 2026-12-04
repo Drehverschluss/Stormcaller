@@ -1,0 +1,66 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+
+    parchment {
+        minecraftVersion = parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+    }
+
+    // No dev runs: the RPG Series jars for 1.20.1 ship without refmaps and crash in a named (Mojang) dev environment.
+    // Server checks run on a real Forge server (run-prod/, Konzept).
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Refmap (SRG names for the Minecraft targets). The common sources are compiled in this module (multiloader-loader),
+// so the annotation processor sees the mixins of common too.
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+    // Pufferfish's Skills (skill tree): only applied when Skill Tree and Pufferfish are loaded (SkillsMixinPlugin)
+    config "${mod_id}.skills.mixins.json"
+}
+
+dependencies {
+    // Mixin annotation processor writes the refmap (SRG names for Minecraft targets)
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // MixinExtras (@WrapOperation): compile against common, ship the Forge build jar-in-jar (MIT)
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextras_version}"))
+    jarJar(implementation("io.github.llamalad7:mixinextras-forge:${mixinextras_version}")) {
+        version {
+            strictly "[${mixinextras_version},)"
+            prefer mixinextras_version
+        }
+    }
+
+    // RPG Series and optional mods: compile only, never bundled (remapped from SRG to Mojang names by MDG Legacy)
+    modCompileOnly("maven.modrinth:spell-engine:${spell_engine_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:spell-power:${spell_power_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:wizards:${wizards_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:armor-model-api:${armor_model_api_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:tiny-config:${tiny_config_version}") { transitive = false }
+    // Optional: skill tree
+    modCompileOnly("maven.modrinth:skill-tree:${skill_tree_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:skills:${puffish_skills_version}") { transitive = false }
+    // Optional, Forge only: Curios API for the rings, amulets and relics; without Curios these items do not exist
+    modCompileOnly("maven.modrinth:curios:${curios_version}") { transitive = false }
+}
+
+tasks.named('jar', Jar).configure {
+    // Forge 1.20.1 reads the mixin configs from the manifest ([[mixins]] in mods.toml only exists on NeoForge)
+    manifest.attributes('MixinConfigs': "${mod_id}.mixins.json,${mod_id}.skills.mixins.json")
+}
+
+// Separate jar per loader, like the RPG Series: stormcaller-forge-<mod_version>+<minecraft_version>.jar
+base {
+    archivesName = "${mod_id}-forge"
+}

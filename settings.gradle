@@ -1,11 +1,44 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        // ModDevGradle Legacy (Forge 1.20.1)
-        maven { url = 'https://maven.neoforged.net/releases' }
+        mavenCentral()
+        // ModDevGradle Legacy (Forge 1.20.1 and the common project)
+        maven {
+            name = 'NeoForged'
+            url = uri('https://maven.neoforged.net/releases')
+        }
+        // Fabric Loom and its tools (net.fabricmc.unpick etc. need the subgroups)
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Fabric'
+                    url = uri('https://maven.fabricmc.net')
+                }
+            }
+            filter {
+                includeGroupAndSubgroups('net.fabricmc')
+                includeGroup('fabric-loom')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Sponge'
+                    url = uri('https://repo.spongepowered.org/repository/maven-public')
+                }
+            }
+            filter {
+                includeGroupAndSubgroups('org.spongepowered')
+            }
+        }
     }
 }
 
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
+
+// MultiLoader layout (jaredlll08/MultiLoader-Template, branch 1.20.1): common code plus one module per loader.
+rootProject.name = 'Stormcaller'
+include('common')
+include('forge')
