@@ -8,6 +8,8 @@ import com.drehverschluss.stormcaller.compat.skilltree.SkillTab;
 import com.drehverschluss.stormcaller.compat.skilltree.SkillTreeCompat;
 import com.drehverschluss.stormcaller.compat.skilltree.SkillTreePack;
 import com.drehverschluss.stormcaller.compat.slots.SlotCompat;
+import com.drehverschluss.stormcaller.config.ServerConfigPayload;
+import com.drehverschluss.stormcaller.config.StormcallerConfigs;
 import com.drehverschluss.stormcaller.entity.StormcallerEntities;
 import com.drehverschluss.stormcaller.fx.FxSpellHooks;
 import com.drehverschluss.stormcaller.fx.StormcallerFx;
@@ -30,7 +32,7 @@ import org.slf4j.Logger;
 
 /**
  * Common entry of Stormcaller: id, logger and the start of all parts, in a fixed order. The loader module calls
- * {@link #init()} from its mod class (Forge: {@code StormcallerForge}) after registering the config, then the client
+ * {@link #init()} from its mod class (Forge: {@code StormcallerForge}) after taking over old config files, then the client
  * part, then {@link #logLoaded()}; {@link #commonSetup()} once the registries are filled (Forge: common setup, main thread).
  */
 public final class Stormcaller {
@@ -40,6 +42,8 @@ public final class Stormcaller {
     private Stormcaller() {}
 
     public static void init() {
+        // first: server.json (the loader module has taken over old config files before)
+        StormcallerConfigs.init();
         StormcallerAttributes.register();
         StormcallerEffects.register();
         StormcallerItems.init();
@@ -51,13 +55,17 @@ public final class Stormcaller {
         Services.REGISTRY.onRegister(Registries.ENTITY_TYPE, StormcallerEntities::registerEntities);
         StaticShield.init();
         // Lightning Spell Power of the Wizards tier 1 equipment: written into the item modifiers of Spell Engine
-        // (WizardsTierOne); a tick catches value changes without a reload event (client tick: StormcallerClient)
+        // (WizardsTierOne) at every server start, after server.json was read again (StormcallerConfigs.init above); a
+        // tick catches value changes without a server start (values sent by a remote server; client tick: StormcallerClient)
+        Services.EVENTS.onServerAboutToStart(server -> WizardsTierOne.apply());
         Services.EVENTS.onServerTickEnd(server -> WizardsTierOne.onTick());
         WizardMerchantTrades.register();
         ShockHandler.register();
         StormcallerFx.registerPayloads();
         // class lock message: always registered (same message ids on client and server), like the payload on 1.21.1
         ClassLockPayload.register();
+        // the values of server.json for the clients: message id 3, after the messages of 0.4.1+1.20.1
+        ServerConfigPayload.register();
         FxSpellHooks.register();
         NearestTarget.init();
         BallLightning.init();
@@ -79,7 +87,7 @@ public final class Stormcaller {
 
     /**
      * Once all registries are filled, on the main thread: the lightning entries of the Wizards tier 1 equipment with the
-     * default values (main menu, tooltips before joining a world), Eye of the Storm, the skill tab.
+     * values of server.json (main menu, tooltips before joining a world), Eye of the Storm, the skill tab.
      */
     public static void commonSetup() {
         WizardsTierOne.apply();

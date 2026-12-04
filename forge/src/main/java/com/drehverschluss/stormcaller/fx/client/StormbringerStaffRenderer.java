@@ -31,7 +31,7 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
  * mobs holding it), follow every Better Combat or Spell Engine pose and need no entity, bone or network data. The item
  * model ({@code staff_stormbringer.json}) stays a normal model: only for the four hand contexts the baked model is
  * wrapped so that Minecraft calls this renderer; inventory, item frame and ground keep the plain model (no arcs there).
- * Client only, nothing is sent over the network. Switched off in {@code stormcaller-client.toml} ({@code crystal_arcs}),
+ * Client only, nothing is sent over the network. Switched off in {@code config/stormcaller/client.json} ({@code items.crystal_arcs}),
  * the hand uses the plain model again.
  */
 public final class StormbringerStaffRenderer extends BlockEntityWithoutLevelRenderer {

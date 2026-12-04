@@ -17,12 +17,16 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * One {@link SimpleChannel} {@code stormcaller:main} for all packets, message ids in the order of registration (as in
- * 0.4.1+1.20.1: fx 0, ball fx 1, class lock 2). Forge checks the protocol version when a client joins.
+ * One {@link SimpleChannel} {@code stormcaller:main} for all packets, message ids in the order of registration (fx 0,
+ * ball fx 1, class lock 2 as in 0.4.1+1.20.1, server config 3). Forge checks the protocol version when a client joins.
  */
 public class ForgeNetworkHelper implements INetworkHelper {
-    /** Protocol version of the channel; client and server must match. */
-    private static final String PROTOCOL = "1";
+    /**
+     * Protocol version of the channel; client and server must match. "2" since the server config message (id 3): a
+     * client or server with "1" (0.4.1+1.20.1) is turned away at the handshake with Forge's "mismatched mod channel
+     * list" instead of dropping the unknown message (Forge only logs an invalid discriminator then).
+     */
+    private static final String PROTOCOL = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(Stormcaller.id("main"),
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     private int nextId;

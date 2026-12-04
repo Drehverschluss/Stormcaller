@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Server to client packets. Forge: one {@code SimpleChannel} {@code stormcaller:main} (protocol "1"), message ids in the
+ * Server to client packets. Forge: one {@code SimpleChannel} {@code stormcaller:main} (protocol "2"), message ids in the
  * order of {@link #registerToClient}. Fabric: one channel per packet ({@code id}).
  */
 public interface INetworkHelper {

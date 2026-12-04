@@ -3,14 +3,12 @@ package com.drehverschluss.stormcaller;
 import com.drehverschluss.stormcaller.client.StormCloudRenderer;
 import com.drehverschluss.stormcaller.client.StormElementalRenderer;
 import com.drehverschluss.stormcaller.entity.StormcallerEntities;
+import com.drehverschluss.stormcaller.config.TomlMigration;
 import com.drehverschluss.stormcaller.fx.client.StormbringerStaffRenderer;
-import com.drehverschluss.stormcaller.fx.client.StormcallerClientConfigSpec;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /**
@@ -21,7 +19,8 @@ public final class StormcallerForgeClient {
     private StormcallerForgeClient() {}
 
     public static void init(IEventBus modEventBus) {
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, StormcallerClientConfigSpec.SPEC);
+        // stormcaller-client.toml up to 0.4.1+1.20.1 into config/stormcaller/client.json, once
+        TomlMigration.client();
         modEventBus.addListener(EventPriority.NORMAL, false, FMLClientSetupEvent.class, event -> {
             StormcallerClient.setup();
             event.enqueueWork(StormcallerClient::setupMainThread);

@@ -45,6 +45,13 @@ public interface IEventsHelper {
      */
     void onDatapackReloaded(Consumer<MinecraftServer> listener, boolean late);
 
+    /**
+     * The data packs were reloaded ({@code /reload}), before the listeners of all other mods (Forge: priority HIGHEST
+     * of {@code OnDatapackSyncEvent}). Pufferfish's Skills reads its skills in the same event with normal priority and
+     * Stormcaller loads after it, so values it needs must be read here.
+     */
+    void onDatapackReloadedEarly(Consumer<MinecraftServer> listener);
+
     /** A living entity dies (head of {@code die}, before its drops). */
     void onLivingDeath(BiConsumer<LivingEntity, DamageSource> listener);
 

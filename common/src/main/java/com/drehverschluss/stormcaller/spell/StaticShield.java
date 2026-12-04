@@ -15,6 +15,7 @@ import net.spell_engine.api.entity.SpellEntityPredicates;
 import net.spell_engine.rpg_series.config.AttributeModifier;
 import net.spell_engine.rpg_series.config.ConfigFile;
 import net.spell_engine.rpg_series.config.EffectConfig;
+import com.drehverschluss.stormcaller.config.SafeConfig;
 import net.tiny_config.ConfigManager;
 
 /**
@@ -69,10 +70,10 @@ public final class StaticShield {
     public static void registerEffects() {
         // synchronized to all tracking clients, they draw the arcs around the body (fx.client.ShieldAura)
         Synchronized.configure(EFFECT.effect, true);
-        EFFECTS_CONFIG.refresh();
+        SafeConfig.refresh(EFFECTS_CONFIG);
         // takes the values from the file (or writes the defaults into it)
         Effects.register(List.of(EFFECT, GalvanicRush.EFFECT), EFFECTS_CONFIG.value.effects);
-        EFFECTS_CONFIG.save();
+        SafeConfig.save(EFFECTS_CONFIG);
     }
 
     public static MobEffect effect() {

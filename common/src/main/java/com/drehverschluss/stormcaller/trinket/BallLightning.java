@@ -83,7 +83,7 @@ public final class BallLightning {
                 + " max_targets: enemies struck per pulse, nearest first (0 to 16)."
                 + " spawn_distance: the ball appears this many blocks in front of the player (0 to 8)."
                 + " Chance, cooldown, damage and shock chance are in the spell files (data pack),"
-                + " the most staff balls at once in stormcaller-server.toml ([ball_lightning] max_staff_balls).";
+                + " the most staff balls at once in config/stormcaller/server.json (ball_lightning.max_staff_balls).";
         /** Blocks per second. */
         public float speed = 2.0F;
         /** Lifetime in seconds (then a short fade). */

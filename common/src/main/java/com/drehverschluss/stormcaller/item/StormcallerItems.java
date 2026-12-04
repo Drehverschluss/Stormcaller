@@ -34,6 +34,7 @@ import net.spell_engine.rpg_series.item.Equipment;
 import net.spell_engine.rpg_series.item.Weapon;
 import net.spell_engine.rpg_series.item.Weapons;
 import net.spell_power.api.SpellSchools;
+import com.drehverschluss.stormcaller.config.SafeConfig;
 import net.tiny_config.ConfigManager;
 
 import java.util.ArrayList;
@@ -140,9 +141,9 @@ public final class StormcallerItems {
 
     /** Loads tweaks.json and equipment.json. Called from the mod constructor, before registration. */
     public static void init() {
-        TWEAKS_CONFIG.refresh();
-        TWEAKS_CONFIG.save();
-        EQUIPMENT_CONFIG.refresh();
+        SafeConfig.refresh(TWEAKS_CONFIG);
+        SafeConfig.save(TWEAKS_CONFIG);
+        SafeConfig.refresh(EQUIPMENT_CONFIG);
     }
 
     /** While the creative tabs are registered. */
@@ -229,7 +230,7 @@ public final class StormcallerItems {
         // rings, amulets and relics, only with Curios (phase 6B)
         StormcallerTrinkets.registerItems();
 
-        EQUIPMENT_CONFIG.save();
+        SafeConfig.save(EQUIPMENT_CONFIG);
     }
 
     private static Armor.ItemSettingsTweaker setSettings(ResourceLocation equipmentSet) {

@@ -36,10 +36,12 @@ import org.jetbrains.annotations.Nullable;
  * {@code ItemStack.getAttributeModifiers} replaces the result with that map, so whatever {@code ItemAttributeModifierEvent}
  * adds is lost (1.21.1 uses the event). The lightning entry is therefore written into that map:
  * <ul>
- *     <li>at common setup with the default values (main menu, tooltips before joining a world),</li>
- *     <li>whenever the server config loads or reloads (server start, file change while running, and on the client when
- *     the server sends its config on login),</li>
- *     <li>and on a tick after the values changed without a reload event ({@link #onTick}).</li>
+ *     <li>at common setup with the values of {@code config/stormcaller/server.json} (main menu, tooltips before joining
+ *     a world),</li>
+ *     <li>at every server or world start, after server.json was read again (the section {@code wizards_tier_one} keeps
+ *     its values on {@code /reload}),</li>
+ *     <li>and on a tick after the values changed without a server start ({@link #onTick}), e.g. on the client when a
+ *     remote server sends its values on login.</li>
  * </ul>
  * Each time our own entry (fixed UUIDs, {@link Stormcaller#uuid}) is first removed and then added again with the current
  * value, or left out when switched off or 0. The line goes right after Frost Spell Power, like on 1.21.1. The map holds
@@ -64,7 +66,8 @@ public final class WizardsTierOne {
 
     /**
      * End of the server and the client tick: if the three values differ from the ones written last, write again. Catches changes that
-     * reach the config without a reload event (a mod calling {@code set()}); three cached reads per tick.
+     * reach the config without a server start (the values a remote server sends, or the own ones again after leaving it);
+     * three reads per tick.
      */
     public static void onTick() {
         if (robePieces != null
@@ -75,7 +78,7 @@ public final class WizardsTierOne {
         }
     }
 
-    /** Writes the lightning entries with the current config values (defaults while the server config is not loaded). */
+    /** Writes the lightning entries with the current config values. */
     public static synchronized void apply() {
         resolve();
         boolean enabled = StormcallerConfig.get(StormcallerConfig.WIZARDS_TIER_ONE_ENABLED);

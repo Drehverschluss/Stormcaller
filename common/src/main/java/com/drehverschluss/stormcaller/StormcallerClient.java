@@ -1,5 +1,6 @@
 package com.drehverschluss.stormcaller;
 
+import com.drehverschluss.stormcaller.client.ConfigClient;
 import com.drehverschluss.stormcaller.client.OriginalArmorPack;
 import com.drehverschluss.stormcaller.client.StormcallerArmorRenderers;
 import com.drehverschluss.stormcaller.compat.WizardsTierOne;
@@ -21,7 +22,10 @@ public final class StormcallerClient {
     private StormcallerClient() {}
 
     public static void init() {
-        // Wizards tier 1: write again if the server values changed without a reload event (server tick: Stormcaller)
+        // client.json, the server values of a remote server, chat line for broken config files
+        ConfigClient.init();
+        // Wizards tier 1: write again if the server values changed without a server start, e.g. the values a remote
+        // server sent (server tick: Stormcaller)
         ClientServices.CLIENT.onClientTickEnd(WizardsTierOne::onTick);
         // the robe look of 0.1/0.2 as a built-in resource pack, off by default
         OriginalArmorPack.register();
