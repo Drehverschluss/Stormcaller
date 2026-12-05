@@ -61,8 +61,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
     }
 
     /**
-     * A plain Spell Engine effect. The number of charges on the HUD icon comes from a mixin on the HUD (client part,
-     * MB5); Forge needs an own effect class for it ({@code MobEffect#initializeClient}).
+     * A plain Spell Engine effect. The number of charges on the HUD icon comes from a mixin on the HUD
+     * ({@code mixin.fabric.client.GuiEffectIconMixin}); Forge needs an own effect class for it ({@code MobEffect#initializeClient}).
      */
     @Override
     public MobEffect storedChargeEffect(MobEffectCategory category, int color) {

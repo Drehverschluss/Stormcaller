@@ -27,7 +27,10 @@ public class StormcallerFabric implements ModInitializer {
         Stormcaller.logLoaded();
     }
 
-    /** {@link Stormcaller#commonSetup()} once per game (the client part calls it before the main menu from MB5 on). */
+    /**
+     * {@link Stormcaller#commonSetup()} once per game: on a dedicated server at the first server start, on the client at
+     * {@code CLIENT_STARTED} ({@code StormcallerFabricClient}); the integrated server of a single player world then skips it.
+     */
     public static synchronized void commonSetupOnce() {
         if (!setupDone) {
             setupDone = true;

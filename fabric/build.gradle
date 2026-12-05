@@ -24,6 +24,8 @@ dependencies {
     // Optional: Skill Tree (RPG Series) and Pufferfish's Skills for the Stormcaller skill tab (compat.skilltree)
     modCompileOnly("maven.modrinth:skill-tree:${skill_tree_fabric_version}") { transitive = false }
     modCompileOnly("maven.modrinth:skills:${puffish_skills_fabric_version}") { transitive = false }
+    // Optional: Trinkets, the slot mod for rings, amulets and relics on Fabric (compat.trinkets, only touched with Trinkets)
+    modCompileOnly("maven.modrinth:trinkets:${trinkets_fabric_version}") { transitive = false }
 
     // Dev runs only: the Fabric test mods from libs/test-fabric (Fabric API comes from the line above). Loom does not
     // load the jar-in-jar libraries of local files in dev runs, so those come separately from libs/test-fabric/nested

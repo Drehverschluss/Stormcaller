@@ -24,8 +24,8 @@ import org.jetbrains.annotations.Nullable;
  * {@link FriendlyByteBuf} by the common write function. A packet only goes to players whose client registered the channel
  * ({@link ServerPlayNetworking#canSend}): a vanilla client or one without Stormcaller simply gets nothing.
  * <p>
- * The client handlers are kept in {@link #CLIENT_RECEIVERS}; the Fabric client entry registers them with
- * {@code ClientPlayNetworking} (MB5), the handler then runs on the client main thread like on Forge.
+ * The client handlers are kept in {@link #CLIENT_RECEIVERS}; the Fabric client entry ({@code StormcallerFabricClient})
+ * registers them with {@code ClientPlayNetworking}, the handler then runs on the client main thread like on Forge.
  */
 public class FabricNetworkHelper implements INetworkHelper {
     /** Every packet with its reader and client handler, in the order of registration. */

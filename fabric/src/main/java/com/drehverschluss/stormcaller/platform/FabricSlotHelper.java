@@ -1,17 +1,22 @@
 package com.drehverschluss.stormcaller.platform;
 
+import com.drehverschluss.stormcaller.compat.trinkets.TrinketsItemFactory;
 import com.drehverschluss.stormcaller.platform.services.ISlotHelper;
 import com.drehverschluss.stormcaller.trinket.StormcallerTrinkets;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.item.Item;
 
 /**
- * Trinkets, the slot mod on Fabric (optional, like Curios API on Forge). Until the Trinkets adapter exists (MB5) this
- * reports "not loaded": the rings, amulets and relics do not exist on Fabric yet, the same as on Forge without Curios.
+ * Trinkets, the slot mod on Fabric (optional, like Curios API on Forge). This class has no Trinkets reference;
+ * {@link TrinketsItemFactory} is only touched after {@link #isLoaded()}, so Stormcaller loads without Trinkets (the rings,
+ * amulets and relics then do not exist).
  */
 public class FabricSlotHelper implements ISlotHelper {
+    private static final String TRINKETS = "trinkets";
+
     @Override
     public boolean isLoaded() {
-        return false;
+        return FabricLoader.getInstance().isModLoaded(TRINKETS);
     }
 
     @Override
@@ -21,6 +26,6 @@ public class FabricSlotHelper implements ISlotHelper {
 
     @Override
     public Item createItem(Item.Properties properties, StormcallerTrinkets.Def def) {
-        throw new UnsupportedOperationException("Stormcaller: rings, amulets and relics need the Trinkets adapter (MB5)");
+        return TrinketsItemFactory.create(properties, def);
     }
 }
