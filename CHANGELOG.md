@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0+1.20.1
+
+### Added
+- **First version for Fabric 1.20.1**, with the same content and the same values as on Forge 1.20.1: all spells, shock, robes, weapons, the Stormbringer Staff with its 3D model, loot, trades, advancements, the skill tree, the built-in Stormcaller_Original_Armor resource pack, the HUD count of Stored Charge and shader support (Iris). I measured spells, shock, sets, summons, jewelry and all skill nodes on a Fabric server against the Forge version, and they match.
+- The Fabric version needs Fabric API and the Fabric versions of Wizards, Spell Engine, Spell Power Attributes, Armor Model API and Runes. It runs natively on Fabric, without Architectury, Forgified Fabric API, Sinytra Connector or any other compatibility layer.
+- On Fabric the rings, amulets and relics need Trinkets (optional, like Curios API on Forge), with the slots from Spell Engine: one ring, one necklace and one spell trinket slot. Without Trinkets they do not exist.
+- On Fabric the Amber Lightning Staff needs BetterEnd: Before Dawn too (the Fabric file of the same project).
+- On Fabric the Ball Lightning gives off dynamic light with LambDynamicLights.
+
+### Changed
+- I replaced the two TOML configs with JSON files, the same as in 0.5.0 for 1.21.1: `config/stormcaller/server.json` and `config/stormcaller/client.json`. They have the same sections, keys and defaults, and every section explains its values in a `_comment` entry. The Fabric version uses the same files.
+- The server config is now one file for all worlds instead of one per world. On Forge your old values are taken over once: from `config/stormcaller-server.toml` or `defaultconfigs/stormcaller-server.toml` on the first start, and from the first world you open that still has `saves/<world>/serverconfig/stormcaller-server.toml`. That file is renamed to `.toml.migrated`. Other worlds with such a file are not taken over; the log lists their values. `config/stormcaller-client.toml` becomes `client.json` the same way.
+- Server values now take effect on `/reload` and reach every player right away, no new login needed. The section `wizards_tier_one` still needs a server restart.
+- Client values take effect on restart or when the resources are reloaded (F3+T), not on saving the file anymore.
+- Client and server need the same Stormcaller version: a client with 0.4.1+1.20.1 cannot join a server with 0.5.0+1.20.1, and the other way round.
+- New file names: `stormcaller-forge-0.5.0+1.20.1.jar` for Forge and `stormcaller-fabric-0.5.0+1.20.1.jar` for Fabric. Remove the old `stormcaller-0.4.1+1.20.1.jar`. Items, spells, tags and the pack ids on Forge stay the same, so worlds and datapacks need nothing.
+
+### Fixed
+- A config file of Stormcaller with a syntax error (also `equipment.json`, `effects.json`, `summoned_entities.json`, `trinkets.json` and `tweaks.json`) is no longer replaced with the defaults. The file stays as it is, the defaults apply until it is fixed, and the log and a chat line for operators say what is wrong.
+- A value out of range is set to the nearest allowed value instead of the default, and the old file is kept as a `.bak` whenever a value had to be changed or removed.
+
 ## 0.4.1+1.20.1
 
 - **First version for Forge 1.20.1.** It has the same content and the same values as 0.4.1 for NeoForge 1.21.1: all spells, shock, equipment, jewelry and relics, loot, trades, advancements and the skill tree with the Class Skills and Weapon Skills tabs. I measured the spells, shock, sets, summons and all skill nodes on a Forge server against 0.4.1, and they match.
